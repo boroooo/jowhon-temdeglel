@@ -1,0 +1,8 @@
+.DS_Store
+build/
+*.HEIC
+
+# Local source/logo drafts kept outside the public site bundle.
+logo_large.png
+logo_mgl.png
+6b903466-688b-4f79-b2e9-bae56695f949 copy.png

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jowhon Temdeglel</title>
+    <link rel="icon" href="./assets/app-icon-source.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-logo" src="./assets/logo-new.png" alt="" aria-hidden="true" />
+          <div class="brand-text">
+            <h1>Jowhon Temdeglel</h1>
+            <p>Just note / Unicode / Onon</p>
+          </div>
+        </div>
+
+        <div class="toolbar" aria-label="文件工具">
+          <button id="newNote" class="icon-button" type="button" title="新建" aria-label="新建">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+          <button id="openFile" class="icon-button" type="button" title="打开 .txt" aria-label="打开 .txt">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 19.5V6.8A2.8 2.8 0 0 1 6.8 4H10l2 2h5.2A2.8 2.8 0 0 1 20 8.8v10.7H4Z" />
+              <path d="M8 13h8" />
+            </svg>
+          </button>
+          <button id="downloadFile" class="icon-button" type="button" title="导出 UTF-8 .txt" aria-label="导出 UTF-8 .txt">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4v10" />
+              <path d="m8 10 4 4 4-4" />
+              <path d="M5 20h14" />
+            </svg>
+          </button>
+          <button id="savePdf" class="icon-button" type="button" title="保存为 PDF" aria-label="保存为 PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 3v4a2 2 0 0 0 2 2h4" />
+              <path d="M6 2h9l5 5v15H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" />
+              <path d="M8 15h8" />
+              <path d="M8 18h5" />
+            </svg>
+          </button>
+          <input id="fileInput" type="file" accept=".txt,text/plain" hidden />
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="panel">
+          <section class="control-group">
+            <div class="section-title">输入</div>
+            <div class="status-row">
+              <span>Onon</span>
+              <strong id="compositionStatus">就绪</strong>
+            </div>
+            <div class="status-row">
+              <span>编码</span>
+              <strong>UTF-8 / Unicode</strong>
+            </div>
+          </section>
+
+          <section class="control-group">
+            <label for="fontChoice" class="section-title">字体</label>
+            <select id="fontChoice">
+              <option value="mongolian">Auto</option>
+              <option value="noto">Noto Sans Mongolian</option>
+              <option value="unimongol">MongolianOriginal</option>
+            </select>
+          </section>
+
+          <section class="control-group">
+            <div class="section-title">排版</div>
+            <div class="segmented" role="group" aria-label="排版方向">
+              <button id="verticalMode" class="segment active" type="button">竖排</button>
+              <button id="horizontalMode" class="segment" type="button">横排</button>
+            </div>
+            <label class="toggle-row" for="uprightNumbers">
+              <span>数字竖排</span>
+              <input id="uprightNumbers" type="checkbox" checked />
+            </label>
+          </section>
+
+          <section class="control-group">
+            <div class="section-title">背景</div>
+            <div class="swatch-grid" role="group" aria-label="背景颜色">
+              <button class="swatch bg-white" type="button" data-background="white" title="白色" aria-label="白色"></button>
+              <button class="swatch bg-gray" type="button" data-background="gray" title="灰色" aria-label="灰色"></button>
+              <button class="swatch bg-black" type="button" data-background="black" title="黑色" aria-label="黑色"></button>
+              <button class="swatch bg-beige" type="button" data-background="beige" title="米色" aria-label="米色"></button>
+            </div>
+          </section>
+
+          <section class="control-group">
+            <div class="section-title">文字</div>
+            <label class="field-row" for="fontSize">
+              <span>字号</span>
+              <output id="fontSizeValue" for="fontSize">28</output>
+            </label>
+            <input id="fontSize" class="range-input" type="range" min="18" max="44" step="1" />
+
+            <div class="text-tools">
+              <button id="boldToggle" class="text-tool" type="button" aria-pressed="false">B</button>
+              <label class="color-picker" for="textColor">
+                <span>颜色</span>
+                <input id="textColor" type="color" value="#24211d" />
+              </label>
+            </div>
+            <div class="text-color-presets" role="group" aria-label="常用文字颜色">
+              <button class="text-swatch text-black" type="button" data-text-color="#24211d" title="黑色" aria-label="黑色"></button>
+              <button class="text-swatch text-white" type="button" data-text-color="#ffffff" title="白色" aria-label="白色"></button>
+              <button class="text-swatch text-gray" type="button" data-text-color="#6b6b6b" title="灰色" aria-label="灰色"></button>
+              <button class="text-swatch text-red" type="button" data-text-color="#c2413a" title="红色" aria-label="红色"></button>
+              <button class="text-swatch text-green" type="button" data-text-color="#1f7a4d" title="绿色" aria-label="绿色"></button>
+              <button class="text-swatch text-blue" type="button" data-text-color="#2563eb" title="蓝色" aria-label="蓝色"></button>
+            </div>
+          </section>
+
+          <details class="control-group advanced">
+            <summary class="section-title">高级功能</summary>
+
+            <div class="advanced-block">
+              <div class="section-title">辅助按键</div>
+              <div class="insert-grid">
+                <button type="button" data-insert="᠋" title="字形选择 1 / U+180B FVS1">
+                  <span>字形1</span>
+                  <small>换写法</small>
+                </button>
+                <button type="button" data-insert="᠌" title="字形选择 2 / U+180C FVS2">
+                  <span>字形2</span>
+                  <small>换写法</small>
+                </button>
+                <button type="button" data-insert="᠍" title="字形选择 3 / U+180D FVS3">
+                  <span>字形3</span>
+                  <small>换写法</small>
+                </button>
+                <button type="button" data-insert="᠏" title="字形选择 4 / U+180F FVS4">
+                  <span>字形4</span>
+                  <small>换写法</small>
+                </button>
+                <button type="button" data-insert="᠎" title="词中分隔 / U+180E MVS">
+                  <span>词中隔</span>
+                  <small>不明显断开</small>
+                </button>
+                <button type="button" data-insert=" " title="后缀窄空格 / U+202F NNBSP">
+                  <span>后缀空格</span>
+                  <small>窄一点</small>
+                </button>
+                <button type="button" data-insert="‍" title="强制连接 / U+200D ZWJ">
+                  <span>强制连</span>
+                  <small>接起来</small>
+                </button>
+                <button type="button" data-insert="‌" title="断开连接 / U+200C ZWNJ">
+                  <span>断开连</span>
+                  <small>分开写</small>
+                </button>
+              </div>
+              <button id="clearVariants" class="wide-tool" type="button" title="清除选中文字里的 FVS1-FVS4">
+                清除选中文字形符
+              </button>
+            </div>
+
+            <details class="inspector">
+              <summary class="section-title">编码检查</summary>
+              <div id="unicodeList" class="unicode-list" aria-live="polite"></div>
+            </details>
+          </details>
+        </aside>
+
+        <section class="editor-pane">
+          <div
+            id="editor"
+            lang="mn-Mong"
+            role="textbox"
+            aria-multiline="true"
+            spellcheck="false"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            contenteditable="true"
+            data-placeholder="ᠮᠣᠩᠭᠣᠯ ᠪᠢᠴᠢᠭ"
+          ></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
